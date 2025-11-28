@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Impostor — NFL Edition (Pass-the-Phone)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Impostor — NFL Edition</h1>
+      <p class="subtitle">Pick a category, enter names, then pass the phone. One player is the impostor.</p>
+    </header>
+
+    <!-- SETUP -->
+    <section id="setup" class="card">
+      <h2>1) Pick category</h2>
+      <div class="button-row">
+        <button class="catBtn" data-cat="QB">Quarterback</button>
+        <button class="catBtn" data-cat="RB">Running Back</button>
+        <button class="catBtn" data-cat="WR">Wide Receiver</button>
+        <button class="catBtn" data-cat="DEF">Defense</button>
+        <button class="catBtn" data-cat="OFF">Broad Offense</button>
+      </div>
+
+      <h2 style="margin-top:16px">2) Enter players</h2>
+      <div class="row small-gap">
+        <label>How many players?</label>
+        <input id="playerCount" type="number" min="2" max="20" value="4" />
+        <button id="makeInputsBtn">Make name inputs</button>
+      </div>
+
+      <form id="namesForm" class="names-form"></form>
+
+      <div class="row spaced">
+        <label>Impostors:</label>
+        <select id="impostorCount">
+          <option value="1">1</option>
+        </select>
+        <button id="startBtn" class="primary" disabled>Start Game</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+
+      <p class="hint">Tip: Fill the names before starting. The phone is passed in this order. Everyone will see the same NFL player except the impostor.</p>
+    </section>
+
+    <!-- REVEAL FLOW -->
+    <section id="revealScreen" class="card hidden">
+      <h2 id="revealTitle">Pass the phone to <span id="currentPlayerName"></span></h2>
+      <div class="reveal-card">
+        <div id="promptArea">
+          <p class="center muted">When the phone is in front of the player, they should tap <strong>Reveal</strong>.</p>
+          <div class="row center">
+            <button id="revealBtn" class="primary large">Reveal</button>
+          </div>
+        </div>
+
+        <div id="resultArea" class="hidden">
+          <div id="roleBox" class="role-box"></div>
+          <div id="detailBox" class="detail-box"></div>
+          <div class="row center" style="margin-top:14px;">
+            <button id="hideBtn">Hide & Pass</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row spaced" style="margin-top:12px;">
+        <button id="skipBtn">Skip (for testing)</button>
+        <button id="exportBtn">Export game JSON</button>
+      </div>
+    </section>
+
+    <!-- DONE -->
+    <section id="doneScreen" class="card hidden">
+      <h2>All players have viewed their role</h2>
+      <p class="center">You're ready to start the round. Discuss, accuse, and vote IRL.</p>
+      <div class="row center">
+        <button id="restartBtn" class="primary">Play Again</button>
+      </div>
+      <pre id="finalLog" class="logarea"></pre>
+    </section>
+
+    <footer>
+      <small>Prototype — client-only. Works offline in a browser.</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
